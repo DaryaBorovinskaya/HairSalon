@@ -12,9 +12,8 @@
         public string ClientName { get; set; } = string.Empty;
         public string ClientPhoneNumber { get; set; } = string.Empty;
 
-        public DateTime DateOfRecord { get; set; } = DateTime.MinValue;
         public DateTime StartTime { get; set; } = DateTime.MinValue;
-
+        public DateTime EndTime { get; set; }
 
     }
 }

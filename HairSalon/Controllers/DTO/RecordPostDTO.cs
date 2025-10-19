@@ -8,7 +8,6 @@
         public string ClientName { get; set; }
         public string ClientPhoneNumber { get; set; }
 
-        public DateTime DateOfRecord { get; set; } = DateTime.MinValue;
         public DateTime StartTime { get; set; } = DateTime.MinValue;
 
     }

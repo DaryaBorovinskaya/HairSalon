@@ -13,7 +13,7 @@ namespace HairSalon.Services.Records
         public List<Record> GetByData(DateTime date);
 
 
-        public void Update(Record record);
+        public void Update(string id, RecordPostDTO recordPostDTO);
 
         public void Delete(string id);
     }

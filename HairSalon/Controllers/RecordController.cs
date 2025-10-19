@@ -60,11 +60,12 @@ namespace HairSalon.Controllers
         }
 
         [HttpPatch]
-        public IActionResult Update([FromBody] Record stylist)
+        public IActionResult Update([FromQuery] string id, 
+                                    [FromBody] RecordPostDTO recordPostDTO)
         {
             try
             {
-                _service.Update(stylist);
+                _service.Update(id, recordPostDTO);
                 return Ok();
             }
             catch (Exception ex)

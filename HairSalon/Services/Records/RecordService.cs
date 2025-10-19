@@ -54,7 +54,6 @@ namespace HairSalon.Services.Records
                     StylistID = findStylistId,
                     ClientName = recordPostDTO.ClientName,
                     ClientPhoneNumber = recordPostDTO.ClientPhoneNumber,
-                    DateOfRecord = recordPostDTO.DateOfRecord,
                     StartTime = recordPostDTO.StartTime
                 };
 
@@ -71,7 +70,7 @@ namespace HairSalon.Services.Records
 
         public List<Record> GetByData(DateTime date)
         {
-            return RecordStore.Instance.Where(r=> r.DateOfRecord == date).ToList();
+            return RecordStore.Instance.Where(r=> r.StartTime.Date == date.Date).ToList();
         }
 
         private bool CheckingStylistID(string stylistID)
@@ -89,25 +88,24 @@ namespace HairSalon.Services.Records
         }
 
 
-        public void Update(Record record)
+        public void Update(string id, RecordPostDTO recordPostDTO)
         {
-            Record? findRecord = RecordStore.Instance.FirstOrDefault(h => h.Id == record.Id);
+            Record? findRecord = RecordStore.Instance.FirstOrDefault(h => h.Id == id);
 
             if (findRecord != null)
             {
-                ValidateData(record.ClientName, record.ClientPhoneNumber);
+                ValidateData(recordPostDTO.ClientName, recordPostDTO.ClientPhoneNumber);
 
-                findRecord.StylistID = CheckingStylistID(record.StylistID) ? record.StylistID : findRecord.StylistID;
-                findRecord.HairdressingID = CheckingHairdressingID(record.HairdressingID) ? record.HairdressingID : findRecord.HairdressingID;
+                findRecord.StylistID = CheckingStylistID(recordPostDTO.StylistID) ? recordPostDTO.StylistID : findRecord.StylistID;
+                findRecord.HairdressingID = CheckingHairdressingID(recordPostDTO.HairdressingID) ? recordPostDTO.HairdressingID : findRecord.HairdressingID;
 
-                findRecord.ClientName = record.ClientName != string.Empty ? record.ClientName : findRecord.ClientName;
-                findRecord.ClientPhoneNumber = record.ClientPhoneNumber != string.Empty ? record.ClientPhoneNumber : findRecord.ClientPhoneNumber;
+                findRecord.ClientName = recordPostDTO.ClientName != string.Empty ? recordPostDTO.ClientName : findRecord.ClientName;
+                findRecord.ClientPhoneNumber = recordPostDTO.ClientPhoneNumber != string.Empty ? recordPostDTO.ClientPhoneNumber : findRecord.ClientPhoneNumber;
 
-                findRecord.DateOfRecord = record.DateOfRecord != DateTime.MinValue ? record.DateOfRecord : findRecord.DateOfRecord;
-                findRecord.StartTime = record.StartTime != DateTime.MinValue ? record.StartTime : findRecord.StartTime;
+                findRecord.StartTime = recordPostDTO.StartTime != DateTime.MinValue ? recordPostDTO.StartTime : findRecord.StartTime;
 
             }
-            else throw new Exception($"Элемент с id={record.Id} не найден");
+            else throw new Exception($"Элемент с id={id} не найден");
         }
 
         public void Delete(string id)
